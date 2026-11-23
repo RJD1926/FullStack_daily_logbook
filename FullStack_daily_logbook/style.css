@@ -1,0 +1,108 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#1d2b40;font-family:Segoe UI,-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif}
+header{padding:26px clamp(18px,5vw,60px);background:linear-gradient(120deg,#163451,#28699a);color:white;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.tag{font-size:11px;letter-spacing:2px;font-weight:700;opacity:.8;margin:0 0 4px}
+h1{font-size:clamp(22px,3.5vw,34px);margin:4px 0}
+header p{color:#dce9f5;margin:4px 0}
+aside{min-width:260px;border:1px solid #ffffff44;background:#ffffff15;border-radius:14px;padding:15px 20px;backdrop-filter:blur(8px)}
+.aside-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+aside b{font-size:28px}
+aside span,aside small{font-size:12px;color:#e0edf7}
+.track{height:8px;background:#ffffff40;border-radius:9px;margin:8px 0;overflow:hidden}
+.track div{height:100%;width:0;background:#52dfa5;transition:width .3s ease}
+
+/* Live Status Badge */
+.status-badge{
+  font-size:11px;
+  font-weight:600;
+  padding:4px 10px;
+  border-radius:20px;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  transition:all .3s ease;
+}
+.status-badge.saved{background:#28a74522;color:#a8f0c2;border:1px solid #28a74566}
+.status-badge.saving{background:#ffc10722;color:#ffe596;border:1px solid #ffc10766}
+.status-badge.unsaved{background:#fd7e1422;color:#ffd8a8;border:1px solid #fd7e1466}
+.status-badge.offline{background:#17a2b822;color:#b2ebf2;border:1px solid #17a2b866}
+
+main{max-width:1400px;margin:25px auto;padding:0 18px}
+.card{background:white;border:1px solid #e0e7ef;border-radius:14px;padding:22px;margin-bottom:20px;box-shadow:0 3px 14px #102d4a08}
+h2{font-size:18px;margin:0 0 16px;color:#183654}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:#46566d}
+input,textarea{border:1px solid #d2dce8;border-radius:7px;padding:9px 10px;font:inherit;color:#1b2b40;width:100%;min-width:0;transition:border-color .2s}
+input:focus,textarea:focus{outline:none;border-color:#2b75b3;box-shadow:0 0 0 3px #2b75b320}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.heading p,.hint{font-size:13px;color:#718096;margin-top:4px}
+.top-row-buttons{display:flex;gap:8px}
+
+.tablewrap{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:880px;font-size:13px}
+th{background:#e8f0f8;color:#294765;text-transform:uppercase;font-size:11px;letter-spacing:.4px}
+th,td{border:1px solid #dce4ed;padding:8px 9px;text-align:left;vertical-align:middle}
+td input,td textarea{padding:7px;border-radius:5px;font-size:12px}
+td textarea{resize:vertical;min-height:50px}
+td.serial{text-align:center;font-weight:600;color:#6b7c93;width:45px}
+td.hours{text-align:center;font-weight:700;white-space:nowrap;width:75px}
+tfoot{font-weight:800;background:#f3f7fb}
+tfoot td:first-child{text-align:right}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+button, .file-upload-btn{
+  border:0;
+  border-radius:8px;
+  padding:10px 16px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all .15s ease;
+  user-select:none;
+}
+button:hover, .file-upload-btn:hover{filter:brightness(0.96);transform:translateY(-1px)}
+button:active, .file-upload-btn:active{transform:translateY(0)}
+.primary{background:#205e95;color:white}
+.primary:hover{background:#1a4f7e}
+.secondary{background:#e7f0f9;color:#234f79}
+.secondary:hover{background:#dae8f5}
+.danger,.delete{background:#fff0ee;color:#a33c32}
+.danger:hover{background:#ffe3df}
+.delete{padding:6px 10px;font-size:12px}
+
+.sign{border-top:1px solid #607086;width:240px;margin:40px 0 0 auto;text-align:center;padding-top:8px;color:#64748b;font-size:12px}
+footer{text-align:center;padding:24px 20px;color:#718096;font-size:12px}
+
+/* Toast Notification */
+.toast{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  background:#1a324b;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.25);
+  font-size:13px;
+  font-weight:600;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(15px);
+  transition:all .3s ease;
+  z-index:9999;
+}
+.toast.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+@media(max-width:600px){
+  header{padding:20px 15px}
+  .card{padding:15px}
+  aside{width:100%}
+}

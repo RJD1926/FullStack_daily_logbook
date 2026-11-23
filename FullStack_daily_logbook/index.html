@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI + Full Stack Web Developer Internship Daily Logbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <p class="tag">INTERNSHIP TRACKER</p>
+    <h1>AI + Full Stack Web Developer Internship Logbook</h1>
+    <p>Daily attendance and task record · Internship target: 120 hours</p>
+  </div>
+  <aside>
+    <div class="aside-header">
+      <div>
+        <b id="total">0</b><span> / 120 hours</span>
+      </div>
+      <div id="status-badge" class="status-badge saved" title="Auto-save status">🟢 All changes saved</div>
+    </div>
+    <div class="track"><div id="bar"></div></div>
+    <small id="left">120 hours remaining</small>
+  </aside>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Student & Internship Details</h2>
+    <div class="grid">
+      <label>Student Name<input id="student" placeholder="Full name"></label>
+      <label>Enrollment / Roll No.<input id="roll" placeholder="Enrollment number"></label>
+      <label>College / Institute<input id="college" placeholder="Institute name"></label>
+      <label>Company Name<input id="company" placeholder="Company name"></label>
+      <label>Company Letterhead / Address<input id="address" placeholder="Company address"></label>
+      <label>Internship Mentor<input id="mentor" placeholder="Mentor name"></label>
+      <label>Start Date<input id="start" type="date"></label>
+      <label>End Date<input id="end" type="date"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="heading">
+      <div>
+        <h2>Daily Logbook</h2>
+        <p>Add each working day; hours are calculated automatically from Check In and Check Out.</p>
+      </div>
+      <div class="top-row-buttons">
+        <button id="add" class="secondary" type="button">+ Add Day</button>
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl. No.</th>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Task / Work Completed (AI + Full Stack Web Developer)</th>
+            <th>Total Hours</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">FINAL TOTAL HOURS</td>
+            <td id="sum">0</td>
+            <td>Target: 120</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button id="pdf" class="primary" type="button">📄 Download PDF</button>
+      <button id="save" class="secondary save-btn" type="button">💾 Save Now</button>
+      <button id="export-json" class="secondary" type="button">📥 Export Backup (.json)</button>
+      <label class="secondary file-upload-btn">
+        📤 Import Backup (.json)
+        <input type="file" id="import-json" accept=".json" style="display:none">
+      </label>
+      <button id="clear" class="danger" type="button">🗑️ Clear All</button>
+    </div>
+    <p class="hint">⚡ <b>Auto-save is enabled:</b> Your edits are automatically saved to your browser and local server as you type. Use "Export Backup" to save a permanent file copy anytime.</p>
+  </section>
+
+  <section class="card">
+    <h2>Authorised Person</h2>
+    <div class="grid">
+      <label>Name of Authorised Person<input id="auth" placeholder="Name"></label>
+      <label>Designation<input id="designation" placeholder="Designation"></label>
+    </div>
+    <div class="sign">Signature & Company Seal</div>
+  </section>
+</main>
+
+<footer>
+  AI + Full Stack Web Developer Internship Logbook · Dual Storage (Server Disk & Browser LocalStorage)
+</footer>
+
+<div id="toast" class="toast">Data saved successfully!</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
